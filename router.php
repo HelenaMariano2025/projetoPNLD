@@ -7,4 +7,9 @@ if ($path === '/health' || $path === '/health.php') {
     return true;
 }
 
+if ($path === '/') {
+    header('Location: /login.php', true, 302);
+    return true;
+}
+
 return false;
