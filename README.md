@@ -3,11 +3,38 @@
 # Projeto PNLD — Controle de Livros Didáticos
 
 [![CI/CD Pipeline & Quality Gate](https://github.com/HelenaMariano2025/projetoPNLD/actions/workflows/ci.yml/badge.svg)](https://github.com/HelenaMariano2025/projetoPNLD/actions/workflows/ci.yml)
-[![Quality Gate](https://img.shields.io/badge/SonarQube-Quality%20Gate%20Passed-brightgreen)](http://labens.dct.ufrn.br/sonarqube/dashboard?id=pnldkey)
+[![SonarQube](https://img.shields.io/badge/SonarQube-Dashboard-blue)](http://labens.dct.ufrn.br/sonarqube/dashboard?id=pnldkey)
 
 Sistema web desenvolvido para auxiliar na organização e distribuição de livros didáticos, centralizando o cadastro de alunos, turmas e livros, além dos registros de empréstimos e devoluções.
 
 O projeto é apresentado na aplicação como **HBL Control / Sistema BHL**, com foco no controle de livros didáticos do Instituto Federal, Campus Patos.
+
+## Implantação, CI/CD e monitoramento
+
+A aplicação está publicada na plataforma em nuvem **Render**:
+
+- **Sistema publicado:** https://projetopnld.onrender.com
+- **Endpoint de integridade:** https://projetopnld.onrender.com/health
+- **Pipeline no GitHub Actions:** https://github.com/HelenaMariano2025/projetoPNLD/actions/workflows/ci.yml
+- **Análise de qualidade no SonarQube:** http://labens.dct.ufrn.br/sonarqube/dashboard?id=pnldkey
+
+### Funcionamento da esteira
+
+O workflow automatizado está definido em `.github/workflows/ci.yml` e utiliza GitHub Actions para executar:
+
+1. Verificação da sintaxe PHP.
+2. Análise estática com PHPStan.
+3. Execução dos testes automatizados com PHPUnit.
+4. Geração do relatório de cobertura.
+5. Análise de qualidade pelo SonarQube.
+
+Após a integração de alterações à branch `main` e a aprovação da etapa de CI, o pipeline aciona a implantação no Render por meio de um Deploy Hook. Em seguida, o job de Smoke Test verifica o endpoint `/health`, esperando uma resposta HTTP 200.
+
+### Verificação da aplicação
+
+Em 07/12/2026, o endpoint público `/health` foi consultado e retornou HTTP 200, indicando que a aplicação estava operacional e conectada ao banco de dados.
+
+Para mais detalhes sobre a arquitetura, as configurações, as variáveis de ambiente e as evidências da implantação, consulte o [Relatório Técnico de DevOps, CI/CD e Smoke Testing](docs/relatorio-ci-cd.md).
 
 ## Objetivo
 
@@ -131,7 +158,7 @@ O CRUD de livros permite cadastrar, consultar, atualizar e inativar livros. A in
 
 Como referência para um CRUD em PHP com testes, consultei o [PHP CRUD Users API](https://github.com/jonsanchezr/php-crud-users-api). O repositório mostra a organização de uma API CRUD com MySQL, possui testes na pasta `tests` e orienta a executá-los com `composer test`. A implementação de livros deste projeto utiliza sua própria estrutura com MySQLi e PHPUnit.
 
-Os [testes de unidade](tests/LivroRepositoryTest.php) cobrem as quatro operações com mocks. O [teste de integração](tests/LivroRepositoryIntegrationTest.php) executa o CRUD com MySQL real. A [CI](.github/workflows/testes.yml) executa os testes e publica o relatório de cobertura.
+Os [testes de unidade](tests/LivroRepositoryTest.php) cobrem as quatro operações com mocks. O [teste de integração](tests/LivroRepositoryIntegrationTest.php) executa o CRUD com MySQL real. A [CI](.github/workflows/ci.yml) executa os testes e publica o relatório de cobertura.
 
 ## Documentação e testes de software
 

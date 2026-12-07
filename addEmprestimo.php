@@ -1,5 +1,7 @@
 <?php
 
+use App\EmprestimoRepository;
+
 require_once __DIR__ . '/php/http.php';
 iniciarSessao();
 
