@@ -102,7 +102,7 @@ jobs:
           if-no-files-found: ignore
 
       - name: Enviar análise para o SonarQube
-        if: github.event_name == 'push' && github.repository == 'HelenaMariano2025/projetoPNLD' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.repository == 'Isabellecavalcant/projetoPNLD' && github.event.pull_request.head.repo.full_name == 'Isabellecavalcant/projetoPNLD')
         uses: SonarSource/sonarqube-scan-action@v8.3.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
