@@ -74,7 +74,7 @@ jobs:
         env:
           MYSQL_PWD: pnld_local
         run: |
-          docker run --rm --network host \
+          docker run --rm -i --network host \
             -e MYSQL_PWD="$MYSQL_PWD" \
             -v "$GITHUB_WORKSPACE:/workspace" \
             -w /workspace \
