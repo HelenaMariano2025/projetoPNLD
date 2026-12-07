@@ -74,9 +74,12 @@ jobs:
         env:
           MYSQL_PWD: pnld_local
         run: |
-          sudo apt-get update
-          sudo apt-get install -y mysql-client
-          mysql -h 127.0.0.1 -u pnld SistemaHBL < sql/bancoPNLD.sql
+          docker run --rm --network host \
+            -e MYSQL_PWD="$MYSQL_PWD" \
+            -v "$GITHUB_WORKSPACE:/workspace" \
+            -w /workspace \
+            mysql:8.4 \
+            mysql -h 127.0.0.1 -u pnld SistemaHBL < sql/bancoPNLD.sql
 
       - name: Executar testes e gerar cobertura
         env:
