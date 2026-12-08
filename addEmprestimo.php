@@ -10,6 +10,7 @@ require_once __DIR__ . '/php/auth.php';
 exigirAutenticacao();
 
 require_once __DIR__ . '/php/conexao.php';
+require_once __DIR__ . '/php/AlunoRepository.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $isbn = trim($_POST['codLivro'] ?? '');
@@ -17,10 +18,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $matricula = trim($_POST['matricula'] ?? '');
     $matriculaAdm = $_SESSION['matricula'] ?? null;
 
+    $alunoRepository = new AlunoRepository($conn);
+    $aluno = $matricula !== ''
+        ? $alunoRepository->consultarPorMatricula($matricula)
+        : null;
+
     if (!validarIdLivro($isbn) || !validarEmprestimo($matricula, $isbn)) {
         $_SESSION['mensagem'] = 'Preencha corretamente o livro e a matrícula do aluno.';
     } elseif (empty($matriculaAdm)) {
         $_SESSION['mensagem'] = 'Administrador não autenticado.';
+    } elseif ($aluno === null) {
+        $_SESSION['mensagem'] = 'Aluno não encontrado.';
+    } elseif (($aluno['situacao'] ?? '') !== 'ativo') {
+        $_SESSION['mensagem'] = 'Não é possível registrar empréstimo para um aluno inativo.';
     } else {
         $stmt = $conn->prepare(
             'SELECT codigo, qtde_disponivel

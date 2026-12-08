@@ -139,17 +139,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             text-transform: uppercase;
         }
 
-        .voltar {
-            color: var(--texto-secundario);
-            font-size: 14px;
-            font-weight: 500;
-            transition: color 0.2s;
-        }
-
-        .voltar:hover {
-            color: var(--verde-principal);
-        }
-
         .conteudo {
             flex: 1;
             display: flex;
@@ -451,10 +440,6 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 height: 42px;
             }
 
-            .voltar {
-                font-size: 12px;
-            }
-
             .painel-formulario h2 {
                 font-size: 24px;
             }
@@ -472,18 +457,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     <div class="pagina">
 
         <header class="cabecalho">
-            <a href="index.html" class="marca">
+            <div class="marca">
                 <img src="images/White and navy simple book store logo.png" alt="Logo do Sistema HBL Control">
 
                 <div class="marca-texto">
                     <strong>HBL Control</strong>
                     <span>Gestão de livros didáticos</span>
                 </div>
-            </a>
-
-            <a href="index.html" class="voltar">
-                Voltar ao início
-            </a>
+            </div>
         </header>
 
         <main class="conteudo">
