@@ -81,6 +81,23 @@ require_once __DIR__ . '/includes/cabecalho.php';
 
     <section class="painel">
         <h2>Empréstimos em aberto</h2>
+
+        <?php if (isset($_SESSION['mensagem'])): ?>
+            <?php
+            $tipoMensagem = $_SESSION['tipo_mensagem'] ?? 'info';
+
+            if (!in_array($tipoMensagem, ['success', 'danger', 'warning', 'info'], true)) {
+                $tipoMensagem = 'info';
+            }
+            ?>
+            <div class="alert alert-<?= $tipoMensagem ?>" role="alert">
+                <?= htmlspecialchars($_SESSION['mensagem'], ENT_QUOTES, 'UTF-8') ?>
+            </div>
+            <?php
+            unset($_SESSION['mensagem'], $_SESSION['tipo_mensagem']);
+            ?>
+        <?php endif; ?>
+
         <p class="text-muted">
             Consulte os livros que ainda não foram devolvidos.
         </p>

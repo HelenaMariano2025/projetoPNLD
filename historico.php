@@ -1,6 +1,8 @@
 <?php
 
-const FORMATO_DATA = 'd/m/Y';
+if (!defined('FORMATO_DATA')) {
+    define('FORMATO_DATA', 'd/m/Y');
+}
 
 require_once __DIR__ . '/php/http.php';
 iniciarSessao();
