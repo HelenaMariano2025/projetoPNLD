@@ -23,10 +23,15 @@ if ($id > 0) {
     );
 
     if ($sucesso) {
-        $_SESSION['mensagem'] = 'Livro devolvido com sucesso!';
+        $_SESSION['mensagem'] = 'Devolução concluída com sucesso!';
+        $_SESSION['tipo_mensagem'] = 'success';
     } else {
         $_SESSION['mensagem'] = 'Não foi possível registrar a devolução. Verifique se o empréstimo já foi devolvido.';
+        $_SESSION['tipo_mensagem'] = 'danger';
     }
+} else {
+    $_SESSION['mensagem'] = 'Empréstimo inválido para devolução.';
+    $_SESSION['tipo_mensagem'] = 'danger';
 }
 
 $conn->close();
